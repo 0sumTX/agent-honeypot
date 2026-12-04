@@ -4,6 +4,8 @@ A single `SKILL.md` that teaches your coding agent (**Claude Code, Cursor, Codex
 
 No enterprise WAF bills. No networking degree required. Extracted from [0tx.io](https://0tx.io), where it runs in production against real vulnerability scanners.
 
+![agent-honeypot 2-strike terminal preview](assets/preview.png)
+
 ```text
 Incoming request
   ├── Real route                      ──▶ 200 OK (zero DB hits, 60s in-memory cache)

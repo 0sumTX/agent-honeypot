@@ -2,7 +2,7 @@
 
 A single `SKILL.md` that teaches your coding agent (**Claude Code, Cursor, Codex, Gemini CLI, Copilot**) to wire a lightweight, privacy-safe **2-strike honeypot** into any web app in 5 minutes — or audit and upgrade an existing one.
 
-No enterprise WAF bills. No networking degree required. Extracted from [0tx.io](https://0tx.io), where it runs in production against real vulnerability scanners.
+Free to run. No networking degree required. Built from production anti-scanner rules tested against real vulnerability scanners.
 
 ![agent-honeypot 2-strike terminal preview](assets/preview.png)
 

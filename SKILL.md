@@ -10,7 +10,6 @@ license: MIT
 metadata:
   author: 0sumTX
   version: "1.0.0"
-  source: "https://0tx.io"
 ---
 
 # 2-Strike Web Honeypot & Anti-Fuzzing Setup
@@ -228,4 +227,4 @@ When tests pass, update `.env.example` (without touching real `.env` secrets) an
 
 ---
 
-*Extracted from [0tx.io](https://0tx.io) by [@0sumTX](https://x.com/0sumTX).*
+*Built by [@0sumTX](https://x.com/0sumTX).*

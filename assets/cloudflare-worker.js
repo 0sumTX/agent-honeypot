@@ -11,17 +11,19 @@
 const REDIRECT_ONLY = new Set(["www"]);
 
 // High-confidence scanner/recon subdomain tokens (never legitimate on a simple apex app).
+// Intentionally omits dev-guessable names (dev, test, sandbox, console, portal, login, sso)
+// and email-client auto-probes (autodiscover) to avoid false positives.
 const BAIT = new Set([
   "admin", "administrator", "adm", "root", "internal", "intranet", "corp", "private",
-  "staging", "stage", "stg", "dev", "devel", "development", "test", "testing", "qa", "uat",
-  "preprod", "sandbox", "backup", "bak", "old", "legacy",
+  "staging", "stage", "stg", "devel", "development", "testing", "qa", "uat",
+  "preprod", "backup", "bak", "old", "legacy",
   "db", "database", "mysql", "postgres", "pg", "redis", "mongo", "elastic",
   "kibana", "grafana", "prometheus", "jenkins", "ci", "gitlab", "git", "svn",
   "jira", "confluence", "vpn", "mail", "smtp", "imap", "pop", "webmail", "mx",
   "ftp", "sftp", "ssh", "cpanel", "whm", "plesk", "phpmyadmin",
-  "panel", "console", "portal", "login", "sso", "vault",
+  "panel", "vault",
   "k8s", "kube", "docker", "registry", "origin", "debug", "secret", "hidden",
-  "autodiscover", "webdisk",
+  "webdisk",
 ]);
 
 function isBaitPrefix(prefix) {

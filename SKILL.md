@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: 0sumTX
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 2-Strike Web Honeypot & Anti-Fuzzing Setup
@@ -184,7 +184,7 @@ Only do this if the developer's DNS is on Cloudflare. Use the ready-to-adapt tem
 
 1. **Worker (`*.yourdomain.com/*`, Cloudflare Free tier = 100k req/day):**
    - Real subdomains from Step 1 (plus `www`) → `308` redirect to `https://yourdomain.com/...` (or pass through if they host separate services—check Step 1!).
-   - Bait wordlist (split subdomain prefix on `.`, `-`, `_`, strip trailing digits): `admin`, `administrator`, `adm`, `root`, `internal`, `intranet`, `corp`, `private`, `staging`, `stage`, `stg`, `dev`, `devel`, `development`, `test`, `testing`, `qa`, `uat`, `preprod`, `sandbox`, `backup`, `bak`, `old`, `legacy`, `db`, `database`, `mysql`, `postgres`, `pg`, `redis`, `mongo`, `elastic`, `kibana`, `grafana`, `prometheus`, `jenkins`, `ci`, `gitlab`, `git`, `svn`, `jira`, `confluence`, `vpn`, `mail`, `smtp`, `imap`, `pop`, `webmail`, `mx`, `ftp`, `sftp`, `ssh`, `cpanel`, `whm`, `plesk`, `phpmyadmin`, `panel`, `console`, `portal`, `login`, `sso`, `vault`, `k8s`, `kube`, `docker`, `registry`, `origin`, `debug`, `secret`, `hidden`, `autodiscover`, `webdisk`.
+   - Bait wordlist (split subdomain prefix on `.`, `-`, `_`, strip trailing digits): `admin`, `administrator`, `adm`, `root`, `internal`, `intranet`, `corp`, `private`, `staging`, `stage`, `stg`, `devel`, `development`, `testing`, `qa`, `uat`, `preprod`, `backup`, `bak`, `old`, `legacy`, `db`, `database`, `mysql`, `postgres`, `pg`, `redis`, `mongo`, `elastic`, `kibana`, `grafana`, `prometheus`, `jenkins`, `ci`, `gitlab`, `git`, `svn`, `jira`, `confluence`, `vpn`, `mail`, `smtp`, `imap`, `pop`, `webmail`, `mx`, `ftp`, `sftp`, `ssh`, `cpanel`, `whm`, `plesk`, `phpmyadmin`, `panel`, `vault`, `k8s`, `kube`, `docker`, `registry`, `origin`, `debug`, `secret`, `hidden`, `webdisk`. *(Intentionally omits dev-guessable names like `dev`, `test`, `sandbox`, `console`, `portal`, `login`, `sso` and mail-client probes like `autodiscover` so normal developers and email clients aren't accidentally trapped.)*
    - Bait hit → `ctx.waitUntil(fetch(BAN_WEBHOOK_URL, ...))` with `Authorization: Bearer <HONEYPOT_SECRET>` and `{ ip: cfConnectingIp, host }`, then return plain `404`.
    - Unknown non-bait subdomain → honest typo/guess, `308` redirect to apex (app firewall still checks the path).
 2. **App Webhook (`POST /api/honeypot/ban`):**
